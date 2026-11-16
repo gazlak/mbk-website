@@ -18,8 +18,6 @@ const PIN_HTML =
 
 const NAVIGATE_URL = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${SITE.addressShort}, ${SITE.city}`)}`;
 const PHONE_HREF = `tel:${SITE.phone.replace(/[^\d+]/g, '')}`;
-const HAS_PHONE = !SITE.phone.includes('X');
-
 const POPUP_HTML = `<strong>${SITE.name}</strong><br>${SITE.addressLines[0]}<br>${SITE.addressLines[1]}`;
 
 export const MapSection = () => {
@@ -84,11 +82,9 @@ export const MapSection = () => {
         <a className={cn(BTN_PRIMARY, FOCUS_RING)} href={NAVIGATE_URL} rel="noopener noreferrer" target="_blank">
           Navigovat
         </a>
-        {HAS_PHONE && (
-          <a className={cn(BTN_PRIMARY, FOCUS_RING)} href={PHONE_HREF}>
-            Zavolat
-          </a>
-        )}
+        <a className={cn(BTN_PRIMARY, FOCUS_RING)} href={PHONE_HREF}>
+          Zavolat
+        </a>
       </div>
     </section>
   );

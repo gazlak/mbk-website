@@ -1,6 +1,6 @@
 export const SITE = {
   name: 'MBK BAU',
-  phone: '+420 XXX XXX XXX',
+  phone: '+420 607 919 176',
   email: 'info@mbkbau.cz',
   /** Veřejný klíč Web3Forms pro poptávkový formulář (poptávky chodí na e-mail, ke kterému je vydaný). Prázdný = formulář otevře e-mail. */
   web3formsKey: '',

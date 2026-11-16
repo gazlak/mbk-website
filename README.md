@@ -46,7 +46,6 @@ Vznikne `dist/` v kořeni repa (v gitu ignorovaná) s `index.html`, `404.html`, 
 
 ## Před spuštěním ostrého webu doplnit
 
-- Skutečný telefon: `frontend/apps/mbkbau-web/src/data/site.ts` (nyní placeholder `+420 XXX XXX XXX`).
 - URL tlačítek „Přejít na web →“ v `src/data/hero.ts` (TODO).
 - Odkaz „Ochrana údajů“ (nyní `#`).
 - Reálné reference a recenze: `src/data/references.ts` (označeno MOCK).
