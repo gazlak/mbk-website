@@ -13,7 +13,10 @@ interface Props {
 export const SectionIntro = ({ eyebrow, title, dark = false, children }: Props) => (
   <div data-reveal-group="">
     <span
-      className="mb-4 inline-block font-bold text-[0.75rem] text-primary uppercase tracking-[0.18em]"
+      className={cn(
+        'mb-4 inline-block font-bold text-[0.75rem] uppercase tracking-[0.18em]',
+        dark ? 'text-[color:var(--hero-accent,var(--primary))]' : 'text-primary'
+      )}
       data-reveal-sibling=""
     >
       {eyebrow}
