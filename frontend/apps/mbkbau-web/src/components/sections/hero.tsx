@@ -224,7 +224,7 @@ export const Hero = () => {
                 <a
                   className={cn(
                     BTN_BASE,
-                    'bg-(color:--hero-accent) text-(color:--hero-on) px-8 py-[0.9rem] shadow-[0_8px_40px_var(--hero-glow)] transition-[filter,transform] duration-200 hover:brightness-[1.08] active:scale-[0.97]'
+                    'bg-(color:--hero-accent) text-(color:--hero-on) px-9 py-4 shadow-[0_8px_40px_var(--hero-glow)] transition-[filter,transform] duration-200 hover:brightness-[1.08] active:scale-[0.97]'
                   )}
                   href={s.cta.href}
                   {...(s.cta.external ? { target: '_blank', rel: 'noopener' } : {})}

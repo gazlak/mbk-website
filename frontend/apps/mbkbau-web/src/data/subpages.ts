@@ -1,8 +1,33 @@
+import type { ComponentType, SVGProps } from 'react';
+import {
+  BathtubIcon,
+  BoltIcon,
+  ConstructionIcon,
+  ElectricalServicesIcon,
+  ElectricMeterIcon,
+  FlameIcon,
+  GasMeterIcon,
+  HomeIcon,
+  HotTubIcon,
+  LightbulbIcon,
+  OutletIcon,
+  PlumbingIcon,
+  RouterIcon,
+  SearchIcon,
+  ThermostatIcon,
+  VerifiedIcon,
+  WaterDropIcon,
+  WavesIcon,
+} from '@/components/ui/icons';
 import { ELEKTRO_ACCENT, VODA_TOPENI_ACCENT } from '@/data/hero';
 
 interface Card {
   text: string;
   title: string;
+}
+
+interface ServiceCard extends Card {
+  icon: ComponentType<SVGProps<SVGSVGElement>>;
 }
 
 export interface Subpage {
@@ -24,8 +49,9 @@ export interface Subpage {
   /** Druhá skupina služeb (revize, servis). */
   more: { eyebrow: string; title: string; items: readonly Card[] };
   reasons: readonly Card[];
-  services: { eyebrow: string; title: string; items: readonly Card[] };
-  steps: readonly Card[];
+  reasonsLead: string;
+  services: { eyebrow: string; title: string; items: readonly ServiceCard[] };
+  steps: readonly ServiceCard[];
   title: readonly [string, string];
 }
 
@@ -35,26 +61,63 @@ export const ELEKTRO_PAGE: Subpage = {
   intro: 'Elektroinstalace, rozvaděče a revize pro rodinné domy, byty i firmy. Od návrhu po předání s revizní zprávou.',
   image: { src: '/images/hero-elektro.jpg', alt: 'Elektrikář při práci na rozvaděči' },
   accent: ELEKTRO_ACCENT,
+  reasonsLead: 'Elektro děláme jako součást stavby, takže práce na sebe navazují a za výsledek ručí jedna firma.',
   reasons: [
-    { title: 'Jeden dodavatel', text: 'Elektro uděláme v návaznosti na stavební práce, bez koordinace dalších firem.' },
-    { title: 'Revize v ceně zakázky', text: 'Novou instalaci předáváme s výchozí revizí, ne až na vyžádání.' },
+    {
+      title: 'Jeden dodavatel',
+      text: 'Elektro navážeme na stavební práce. Drážky, prostupy i začištění uděláme sami, bez koordinace dalších firem.',
+    },
+    {
+      title: 'Revize v ceně zakázky',
+      text: 'Novou instalaci předáváme s výchozí revizí a popisem rozvaděče, ne až na vyžádání.',
+    },
     { title: 'Jasná nabídka', text: 'Rozpočet po položkách: materiál, práce, revize. Bez překvapení na konci.' },
-    { title: 'Čistá práce', text: 'Drážky, prostupy a začištění řešíme sami, takže po nás nezůstane nepořádek.' },
     { title: 'Domluvené termíny', text: 'Termín nástupu i předání víte předem a my ho držíme.' },
-    { title: 'Dokumentace', text: 'K předání dostanete revizní zprávu a popis rozvaděče pro budoucí servis.' },
   ],
   services: {
     eyebrow: 'Co děláme',
     title: 'Kompletní elektroinstalace',
     items: [
-      { title: 'Rozvody v novostavbách', text: 'Silnoproud od přípojky po poslední zásuvku podle projektu.' },
-      { title: 'Rekonstrukce rozvodů', text: 'Výměna hliníkových a starých rozvodů za měděné, i v obydleném bytě.' },
-      { title: 'Rozvaděče', text: 'Nové rozvaděče a výměna starých pojistkových skříní za jističe a chrániče.' },
-      { title: 'Zásuvky a osvětlení', text: 'Vypínače, zásuvky, svítidla a LED pásky včetně stmívání.' },
-      { title: 'Okruhy pro spotřebiče', text: 'Samostatné okruhy pro varnou desku, troubu, bojler nebo dílnu.' },
-      { title: 'Přípojky a elektroměry', text: 'Příprava přípojky a elektroměrového rozvaděče pro distributora.' },
-      { title: 'Slaboproud', text: 'Datové rozvody, Wi-Fi, televize, zvonky a příprava pro zabezpečení.' },
-      { title: 'Hromosvody a uzemnění', text: 'Jímací soustava, svody a uzemnění pro domy i hospodářské budovy.' },
+      {
+        icon: HomeIcon,
+        title: 'Rozvody v novostavbách',
+        text: 'Silnoproud od přípojky po poslední zásuvku podle projektu.',
+      },
+      {
+        icon: ConstructionIcon,
+        title: 'Rekonstrukce rozvodů',
+        text: 'Výměna hliníkových a starých rozvodů za měděné, i v obydleném bytě.',
+      },
+      {
+        icon: ElectricalServicesIcon,
+        title: 'Rozvaděče',
+        text: 'Nové rozvaděče a výměna starých pojistkových skříní za jističe a chrániče.',
+      },
+      {
+        icon: LightbulbIcon,
+        title: 'Zásuvky a osvětlení',
+        text: 'Vypínače, zásuvky, svítidla a LED pásky včetně stmívání.',
+      },
+      {
+        icon: OutletIcon,
+        title: 'Okruhy pro spotřebiče',
+        text: 'Samostatné okruhy pro varnou desku, troubu, bojler nebo dílnu.',
+      },
+      {
+        icon: ElectricMeterIcon,
+        title: 'Přípojky a elektroměry',
+        text: 'Příprava přípojky a elektroměrového rozvaděče pro distributora.',
+      },
+      {
+        icon: RouterIcon,
+        title: 'Slaboproud',
+        text: 'Datové rozvody, Wi-Fi, televize, zvonky a příprava pro zabezpečení.',
+      },
+      {
+        icon: BoltIcon,
+        title: 'Hromosvody a uzemnění',
+        text: 'Jímací soustava, svody a uzemnění pro domy i hospodářské budovy.',
+      },
     ],
   },
   focus: {
@@ -86,10 +149,18 @@ export const ELEKTRO_PAGE: Subpage = {
     ],
   },
   steps: [
-    { title: 'Prohlídka a návrh', text: 'Projdeme objekt, domluvíme rozsah a připravíme rozpočet.' },
-    { title: 'Montáž', text: 'Rozvody, rozvaděč, zásuvky a osvětlení v domluveném termínu.' },
-    { title: 'Měření a revize', text: 'Instalaci přeměříme a revizní technik vystaví zprávu.' },
-    { title: 'Předání', text: 'Předáme hotovou práci, revizní zprávu a vysvětlíme rozvaděč.' },
+    { icon: SearchIcon, title: 'Prohlídka a návrh', text: 'Projdeme objekt, domluvíme rozsah a připravíme rozpočet.' },
+    {
+      icon: ElectricalServicesIcon,
+      title: 'Montáž',
+      text: 'Rozvody, rozvaděč, zásuvky a osvětlení v domluveném termínu.',
+    },
+    {
+      icon: ElectricMeterIcon,
+      title: 'Měření a revize',
+      text: 'Instalaci přeměříme a revizní technik vystaví zprávu.',
+    },
+    { icon: VerifiedIcon, title: 'Předání', text: 'Předáme hotovou práci, revizní zprávu a vysvětlíme rozvaděč.' },
   ],
   faq: [
     {
@@ -129,29 +200,52 @@ export const VODA_TOPENI_PAGE: Subpage = {
     'Rozvody vody, kanalizace a plynu, kotle, radiátory a podlahové topení. Navržené a zapojené tak, aby vydržely.',
   image: { src: '/images/hero-voda-topeni.jpg', alt: 'Instalatér při montáži vodoinstalace' },
   accent: VODA_TOPENI_ACCENT,
+  reasonsLead: 'Vodu, topení i plyn děláme v návaznosti na ostatní stavební práce, takže za celek ručí jedna firma.',
   reasons: [
     { title: 'Jeden dodavatel', text: 'Instalace navážeme na bourání, zednické práce i obklady.' },
     {
       title: 'Zkoušky před zakrytím',
-      text: 'Každý rozvod projde tlakovou zkouškou dřív, než zmizí ve zdi nebo v podlaze.',
+      text: 'Každý rozvod projde tlakovou zkouškou dřív, než zmizí ve zdi. Protokoly a nákres vedení dostanete při předání.',
     },
-    { title: 'Jasná nabídka', text: 'Rozpočet po položkách, materiál podle dohody, žádné dodatky na konci.' },
-    { title: 'Ověřené materiály', text: 'Trubky a armatury od zavedených výrobců s dostupnými náhradními díly.' },
+    { title: 'Jasná nabídka', text: 'Rozpočet po položkách a ověřené materiály s dostupnými náhradními díly.' },
     { title: 'Domluvené termíny', text: 'Víte, kdy nastoupíme a kdy bude voda i topení zase v provozu.' },
-    { title: 'Předání s dokumentací', text: 'Protokoly o zkouškách a nákres vedení trubek pro budoucí opravy.' },
   ],
   services: {
     eyebrow: 'Co děláme',
     title: 'Voda, kanalizace, topení a plyn',
     items: [
-      { title: 'Rozvody vody', text: 'Nové rozvody studené i teplé vody a výměna starých ocelových trubek.' },
-      { title: 'Kanalizace', text: 'Vnitřní odpady, stoupačky a napojení na přípojku nebo čističku.' },
-      { title: 'Koupelny a kuchyně', text: 'Příprava a zapojení umyvadel, van, sprch, WC i dřezů.' },
-      { title: 'Ohřev vody', text: 'Bojlery, zásobníky a cirkulace teplé vody.' },
-      { title: 'Kotle', text: 'Montáž a výměna plynových i elektrokotlů včetně napojení na topný systém.' },
-      { title: 'Radiátory', text: 'Nové otopné soustavy, výměna radiátorů, termostatické hlavice a vyregulování.' },
-      { title: 'Podlahové topení', text: 'Teplovodní podlahové topení s rozdělovačem a regulací po místnostech.' },
-      { title: 'Rozvody plynu', text: 'Plynové rozvody v domě, napojení kotle, sporáku a dalších spotřebičů.' },
+      {
+        icon: WaterDropIcon,
+        title: 'Rozvody vody',
+        text: 'Nové rozvody studené i teplé vody a výměna starých ocelových trubek.',
+      },
+      {
+        icon: PlumbingIcon,
+        title: 'Kanalizace',
+        text: 'Vnitřní odpady, stoupačky a napojení na přípojku nebo čističku.',
+      },
+      { icon: BathtubIcon, title: 'Koupelny a kuchyně', text: 'Příprava a zapojení umyvadel, van, sprch, WC i dřezů.' },
+      { icon: HotTubIcon, title: 'Ohřev vody', text: 'Bojlery, zásobníky a cirkulace teplé vody.' },
+      {
+        icon: FlameIcon,
+        title: 'Kotle',
+        text: 'Montáž a výměna plynových i elektrokotlů včetně napojení na topný systém.',
+      },
+      {
+        icon: ThermostatIcon,
+        title: 'Radiátory',
+        text: 'Nové otopné soustavy, výměna radiátorů, termostatické hlavice a vyregulování.',
+      },
+      {
+        icon: WavesIcon,
+        title: 'Podlahové topení',
+        text: 'Teplovodní podlahové topení s rozdělovačem a regulací po místnostech.',
+      },
+      {
+        icon: GasMeterIcon,
+        title: 'Rozvody plynu',
+        text: 'Plynové rozvody v domě, napojení kotle, sporáku a dalších spotřebičů.',
+      },
     ],
   },
   focus: {
@@ -183,10 +277,10 @@ export const VODA_TOPENI_PAGE: Subpage = {
     ],
   },
   steps: [
-    { title: 'Prohlídka a návrh', text: 'Projdeme dům, změříme a navrhneme vedení a zdroj tepla.' },
-    { title: 'Montáž', text: 'Rozvody, kanalizace a topení v domluveném termínu.' },
-    { title: 'Zkoušky', text: 'Tlakové zkoušky vody, topení i plynu a zkouška těsnosti odpadů.' },
-    { title: 'Předání', text: 'Spustíme systém, vysvětlíme ovládání a předáme protokoly.' },
+    { icon: SearchIcon, title: 'Prohlídka a návrh', text: 'Projdeme dům, změříme a navrhneme vedení a zdroj tepla.' },
+    { icon: PlumbingIcon, title: 'Montáž', text: 'Rozvody, kanalizace a topení v domluveném termínu.' },
+    { icon: GasMeterIcon, title: 'Zkoušky', text: 'Tlakové zkoušky vody, topení i plynu a zkouška těsnosti odpadů.' },
+    { icon: VerifiedIcon, title: 'Předání', text: 'Spustíme systém, vysvětlíme ovládání a předáme protokoly.' },
   ],
   faq: [
     {

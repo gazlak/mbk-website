@@ -47,7 +47,7 @@ export const References = () => (
           <h3 className="font-black text-[1.75rem] leading-[1.1] tracking-[-0.02em]">{REFERENCES_CTA.title}</h3>
           <p className="text-[1rem] leading-normal opacity-90">{REFERENCES_CTA.text}</p>
           <a
-            className="inline-block rounded-brand bg-white px-6 py-[0.85rem] font-bold text-on-surface no-underline"
+            className="inline-block rounded-full bg-white px-7 py-[0.85rem] font-bold text-on-surface no-underline"
             href={REFERENCES_CTA.href}
           >
             {REFERENCES_CTA.label}

@@ -32,6 +32,7 @@
   --animate-hero-progress: hero-progress 4s linear both;
   --animate-rotate-services: rotate-services 30s infinite;
   --animate-leaflet-ping: leaflet-ping 2s ease-out infinite;
+  --animate-aurora-drift: aurora-drift 20s ease-in-out infinite alternate;
 
   @keyframes hero-kenburns {
     from {
@@ -85,6 +86,15 @@
     100% {
       transform: translate(-50%, -50%) scale(2.4);
       opacity: 0;
+    }
+  }
+
+  @keyframes aurora-drift {
+    from {
+      transform: translate(-10%, -6%) scale(1) rotate(0deg);
+    }
+    to {
+      transform: translate(10%, 8%) scale(1.2) rotate(25deg);
     }
   }
 }

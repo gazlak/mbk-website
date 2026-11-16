@@ -118,7 +118,7 @@ export const CalcResultPanel = ({ state, result, update, onAdd, resultRef }: Pro
       {result && (
         <button
           className={cn(
-            'mb-4 block w-full cursor-pointer rounded-brand border-[1.5px] border-primary bg-transparent px-4 py-[0.7rem] font-bold text-[0.875rem] text-primary hover:bg-primary hover:text-white',
+            'mb-4 block w-full cursor-pointer rounded-full border-[1.5px] border-primary bg-transparent px-4 py-[0.85rem] font-bold text-[0.875rem] text-primary hover:bg-primary hover:text-white',
             FOCUS_RING
           )}
           onClick={onAdd}

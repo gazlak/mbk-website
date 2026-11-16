@@ -5,6 +5,9 @@ const REVEAL_TOGGLE = 'play none none reverse';
 
 const heroIntro = () => {
   const active = '[data-hero-slide][data-active="true"]';
+  if (!document.querySelector(active)) {
+    return;
+  }
   const h1 = document.querySelector(`${active} h1`);
   const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
   gsap.set('[data-hero-content]', { visibility: 'visible' });
@@ -144,14 +147,26 @@ const cards = () => {
       scrollTrigger: { trigger: '[data-contact-items]', start: 'top 85%', toggleActions: REVEAL_TOGGLE },
     });
   }
+  if (document.querySelector('[data-steps]')) {
+    gsap.from('[data-step]', {
+      y: 24,
+      autoAlpha: 0,
+      duration: 0.9,
+      stagger: 0.12,
+      ease: 'power3.out',
+      scrollTrigger: { trigger: '[data-steps]', start: 'top 85%', toggleActions: REVEAL_TOGGLE },
+    });
+  }
 };
 
 const parallax = () => {
-  gsap.to('[data-hero-bg]', {
-    yPercent: 15,
-    ease: 'none',
-    scrollTrigger: { trigger: '[data-hero]', start: 'top top', end: 'bottom top', scrub: true },
-  });
+  if (document.querySelector('[data-hero]')) {
+    gsap.to('[data-hero-bg]', {
+      yPercent: 15,
+      ease: 'none',
+      scrollTrigger: { trigger: '[data-hero]', start: 'top top', end: 'bottom top', scrub: true },
+    });
+  }
   for (const wrap of gsap.utils.toArray<HTMLElement>('[data-photo]')) {
     const inset = wrap.querySelector('[data-photo-inset]');
     if (inset) {

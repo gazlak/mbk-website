@@ -9,7 +9,7 @@ export interface HeroSlide {
   title: readonly [string, string];
 }
 
-export const ELEKTRO_ACCENT = { accent: '#F6C21B', on: '#2a2100', glow: 'rgba(246,194,27,0.3)' } as const;
+export const ELEKTRO_ACCENT = { accent: '#DC2B3B', on: '#ffffff', glow: 'rgba(220,43,59,0.3)' } as const;
 export const VODA_TOPENI_ACCENT = { accent: '#2EC4B6', on: '#032a26', glow: 'rgba(46,196,182,0.3)' } as const;
 
 export const HERO_SLIDES: readonly HeroSlide[] = [
